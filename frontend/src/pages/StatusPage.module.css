@@ -1,0 +1,64 @@
+.ticket {
+  background: var(--paper);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.top {
+  padding: 1.5rem 1.5rem 1.25rem;
+  text-align: center;
+  background: var(--board);
+  color: #e6f0ec;
+}
+.serving .top {
+  background: var(--signal);
+  color: var(--board);
+}
+.number {
+  font-size: 7.5rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.stub {
+  position: relative;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border-top: 2px dashed var(--floor);
+}
+.stub::before,
+.stub::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--floor);
+}
+.stub::before {
+  left: -10px;
+}
+.stub::after {
+  right: -10px;
+}
+.facts {
+  margin-top: 1.5rem;
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.gap {
+  margin: 1rem 0;
+}

@@ -1,0 +1,44 @@
+name: queuelive
+
+services:
+  backend:
+    build:
+      context: ./backend
+      target: runtime
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set the DATABASE_URL environment variable}
+      STAFF_PASSWORD: ${STAFF_PASSWORD:?Set the STAFF_PASSWORD environment variable}
+      JWT_SECRET: ${JWT_SECRET:?Set the JWT_SECRET environment variable}
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  test-db:
+    profiles: [test]
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: queuelive
+      POSTGRES_PASSWORD: queuelive
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U queuelive"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  tests:
+    profiles: [test]
+    build:
+      context: ./backend
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgresql://queuelive:queuelive@test-db:5432/queuelive_test
+    depends_on:
+      test-db:
+        condition: service_healthy

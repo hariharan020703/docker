@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]>=2,<3
+asyncpg
+pydantic>=2,<3
+pydantic-settings
+pyjwt
+tzdata

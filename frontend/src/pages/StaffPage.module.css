@@ -1,0 +1,120 @@
+.login {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.login label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+.aside,
+.actions,
+.tabs,
+.walkIn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tabs {
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.tabs button {
+  border-color: var(--line);
+  color: var(--ink);
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--board);
+  border-color: var(--board);
+  color: #fff;
+}
+.current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  min-height: 9rem;
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px;
+  background: var(--board);
+  color: #e6f0ec;
+}
+.patient {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.big {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+.actions button {
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  background: transparent;
+  border-color: #a9c4b9;
+  color: #e6f0ec;
+}
+.actions button:global(.primary) {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--board);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+.columns h2 {
+  margin-bottom: 0.5rem;
+}
+.side {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+.walkIn {
+  flex-wrap: nowrap;
+  margin-bottom: 0.5rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.rowNumber {
+  min-width: 2.25rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.rowName {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 44rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
